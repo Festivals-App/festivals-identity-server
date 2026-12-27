@@ -18,7 +18,6 @@ import (
 	festivalspki "github.com/Festivals-App/festivals-pki"
 	servertools "github.com/Festivals-App/festivals-server-tools"
 	"github.com/go-chi/chi/v5"
-	"github.com/go-chi/chi/v5/middleware"
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/rs/zerolog/log"
@@ -102,8 +101,8 @@ func (s *Server) setMiddleware() {
 	s.Router.Use(
 		// used to log the request to the console
 		servertools.Middleware(servertools.TraceLogger(s.Config.TraceLog)),
-		// tries to recover after panics
-		middleware.Recoverer,
+		// Recover before the request logger records the response status.
+		recoverHandler,
 	)
 }
 
